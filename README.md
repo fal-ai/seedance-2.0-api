@@ -4,12 +4,15 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES2020+-yellow.svg)](https://nodejs.org)
 [![fal.ai](https://img.shields.io/badge/Platform-fal.ai-purple.svg)](https://fal.ai)
 
-
 The official API for **Seedance 2.0** - ByteDance's most advanced video generation model. Cinematic-quality output with native audio, real-world physics, and director-level camera control.
 
 Available on [fal.ai](https://fal.ai) with enterprise access.
 
 > **[Request Access](https://fal.ai/seedance-2.0#contact)** - Seedance 2.0 is currently available to approved enterprise clients.
+
+## What is Seedance 2.0?
+
+Seedance 2.0 is ByteDance's state-of-the-art video generation model, available as a text to video API and image to video API through [fal.ai](https://fal.ai) - the authorized provider. It supports text-to-video, image-to-video, and multi-modal reference-to-video generation with native audio synthesis, real-world physics simulation, and cinematic camera control. The Seedance 2.0 video generation API produces up to 15-second clips at 720p across multiple aspect ratios.
 
 ---
 
@@ -25,7 +28,7 @@ Available on [fal.ai](https://fal.ai) with enterprise access.
 
 ## Quick Start
 
-### Python
+### Seedance 2.0 Python
 
 ```bash
 pip install fal-client
@@ -48,7 +51,7 @@ result = fal_client.subscribe(
 print(result["video"]["url"])
 ```
 
-### JavaScript
+### Seedance 2.0 JavaScript
 
 ```bash
 npm install @fal-ai/client
@@ -132,6 +135,7 @@ Generate video from a text prompt.
 | `aspect_ratio` | string | No | `"auto"` | `"auto"`, `"21:9"`, `"16:9"`, `"4:3"`, `"1:1"`, `"3:4"`, `"9:16"` |
 | `generate_audio` | boolean | No | `true` | Generate synchronized audio |
 | `seed` | integer | No | - | Random seed for reproducibility |
+| `end_user_id` | string | No | - | Unique identifier for end-user tracking |
 
 ```python
 result = fal_client.subscribe(
@@ -164,6 +168,7 @@ Animate a static image with motion, physics, and optional audio.
 | `aspect_ratio` | string | No | `"auto"` | `"auto"`, `"21:9"`, `"16:9"`, `"4:3"`, `"1:1"`, `"3:4"`, `"9:16"` |
 | `generate_audio` | boolean | No | `true` | Generate synchronized audio |
 | `seed` | integer | No | - | Random seed for reproducibility |
+| `end_user_id` | string | No | - | Unique identifier for end-user tracking |
 
 ```python
 result = fal_client.subscribe(
@@ -214,6 +219,7 @@ Generate video conditioned on reference images, videos, and audio. Use `@Image1`
 | `aspect_ratio` | string | No | `"auto"` | `"auto"`, `"21:9"`, `"16:9"`, `"4:3"`, `"1:1"`, `"3:4"`, `"9:16"` |
 | `generate_audio` | boolean | No | `true` | Generate synchronized audio |
 | `seed` | integer | No | - | Random seed for reproducibility |
+| `end_user_id` | string | No | - | Unique identifier for end-user tracking |
 
 > Total files across all modalities must not exceed 12.
 
@@ -304,4 +310,4 @@ Complete runnable examples in Python and JavaScript:
 
 ## Disclaimer
 
-Seedance 2.0 is developed by ByteDance. This repository contains documentation and examples for accessing Seedance 2.0 via the [fal.ai](https://fal.ai) platform.
+Seedance 2.0 is developed by ByteDance. [fal.ai](https://fal.ai) is an authorized provider of Seedance 2.0 API access. This repository contains documentation and examples for the fal.ai platform. Seedance is a trademark of ByteDance Ltd. For terms of use, see [fal.ai Terms of Service](https://fal.ai/terms).
