@@ -6,13 +6,13 @@
 
 The official API for **Seedance 2.0** - ByteDance's most advanced video generation model. Cinematic-quality output with native audio, real-world physics, and director-level camera control.
 
-Available on [fal.ai](https://fal.ai) with enterprise access.
+Available now on [fal.ai](https://fal.ai).
 
-> **[Request Access](https://fal.ai/seedance-2.0#contact)** - Seedance 2.0 is currently available to approved enterprise clients.
+> **[Get Started](https://fal.ai/models/bytedance/seedance-2.0/text-to-video)** - Try Seedance 2.0 directly on fal.ai.
 
 ## What is Seedance 2.0?
 
-Seedance 2.0 is ByteDance's state-of-the-art video generation model, available as a text to video API and image to video API through [fal.ai](https://fal.ai) - the authorized provider. It supports text-to-video, image-to-video, and multi-modal reference-to-video generation with native audio synthesis, real-world physics simulation, and cinematic camera control. The Seedance 2.0 video generation API produces up to 15-second clips at 720p across multiple aspect ratios.
+Seedance 2.0 is ByteDance's state-of-the-art video generation model, available as a text to video API and image to video API through [fal.ai](https://fal.ai). It supports text-to-video, image-to-video, and multi-modal reference-to-video generation with native audio synthesis, real-world physics simulation, and cinematic camera control. The Seedance 2.0 video generation API produces up to 15-second clips at 720p across multiple aspect ratios.
 
 ---
 
@@ -478,7 +478,7 @@ result = fal_client.subscribe(
 )
 ```
 
-> **[Request Access](https://fal.ai/seedance-2.0#contact)** to start generating with these prompts via the Seedance 2.0 API.
+> **[Try it now](https://fal.ai/models/bytedance/seedance-2.0/text-to-video)** - generate videos with these prompts via the Seedance 2.0 API on fal.ai.
 
 ---
 
@@ -523,7 +523,7 @@ Complete runnable examples in Python and JavaScript:
 
 ## Resources
 
-- [Request Access](https://fal.ai/seedance-2.0#contact) - Apply for Seedance 2.0 API access
+- [Seedance 2.0 on fal.ai](https://fal.ai/models/bytedance/seedance-2.0/text-to-video) - Try it in the playground
 - [fal.ai Documentation](https://docs.fal.ai) - Platform docs
 - [Python Client](https://docs.fal.ai/clients/python) - `fal-client` reference
 - [JavaScript Client](https://docs.fal.ai/clients/javascript) - `@fal-ai/client` reference
