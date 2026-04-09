@@ -202,29 +202,35 @@ result = fal_client.subscribe(
 
 ---
 
-### Reference to Video
+### Reference to Video (Omni-Modal)
 
-Generate video conditioned on reference images, videos, and audio. Use `@Image1`, `@Video1`, `@Audio1` syntax in prompts to reference inputs.
+The most powerful Seedance 2.0 endpoint. Generate video conditioned on any combination of reference images, videos, and audio - style transfer, lip-sync, motion transfer, character consistency, and scene composition all in one model.
+
+Use `@Image1`, `@Video1`, `@Audio1` syntax in your prompt to reference inputs. Use scene cuts and timestamps to control pacing (e.g. "Cut scene to...", "At 5 seconds...").
 
 **Model IDs:** `bytedance/seedance-2.0/reference-to-video` | `bytedance/seedance-2.0/fast/reference-to-video`
 
+**Capabilities:** stylized generation, style transfer, lip-sync, motion transfer, character consistency, multi-scene composition
+
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `prompt` | string | Yes | - | Text prompt with `@Image1`, `@Video1`, `@Audio1` references |
+| `prompt` | string | Yes | - | Text prompt with `@Image1`, `@Video1`, `@Audio1` references. Supports scene cuts and timestamps for pacing control. |
 | `image_urls` | list\<string\> | No | - | Up to 9 reference images (JPEG, PNG, WebP, max 30 MB each) |
-| `video_urls` | list\<string\> | No | - | Up to 3 reference videos (MP4, MOV, 2-15s combined, max 50 MB) |
-| `audio_urls` | list\<string\> | No | - | Up to 3 audio files (MP3, WAV, max 15s combined, max 15 MB each) |
+| `video_urls` | list\<string\> | No | - | Up to 3 reference videos (MP4, MOV, 2-15s combined, max 50 MB, ~480p-720p resolution) |
+| `audio_urls` | list\<string\> | No | - | Up to 3 audio files (MP3, WAV, max 15s combined, max 15 MB each). Requires at least one reference image or video. |
 | `resolution` | string | No | `"720p"` | `"480p"` or `"720p"` |
 | `duration` | string | No | `"auto"` | `"auto"` or `"4"` through `"15"` seconds |
 | `aspect_ratio` | string | No | `"auto"` | `"auto"`, `"21:9"`, `"16:9"`, `"4:3"`, `"1:1"`, `"3:4"`, `"9:16"` |
-| `generate_audio` | boolean | No | `true` | Generate synchronized audio |
+| `generate_audio` | boolean | No | `true` | Generate synchronized audio including sound effects, ambient sounds, and lip-synced speech |
 | `seed` | integer | No | - | Random seed for reproducibility |
 | `end_user_id` | string | No | - | Unique identifier for end-user tracking |
 
-> Total files across all modalities must not exceed 12.
+> Total files across all modalities must not exceed 12. Video inputs receive a **0.6x price multiplier**.
+
+#### Character-Consistent Generation
 
 ```python
-# Character-consistent generation with image reference
+# Use an image reference to maintain character identity across scenes
 result = fal_client.subscribe(
     "bytedance/seedance-2.0/reference-to-video",
     arguments={
@@ -240,15 +246,87 @@ result = fal_client.subscribe(
 )
 ```
 
-#### Multi-Modal References
+#### Style Transfer
 
 ```python
-# Combine image, video, and audio references
+# Apply the visual style of a reference image to generated video
 result = fal_client.subscribe(
     "bytedance/seedance-2.0/reference-to-video",
     arguments={
-        "prompt": "@Image1 performs the choreography from @Video1 on stage while @Audio1 plays.",
+        "prompt": "A bustling Tokyo street scene at night in the style of @Image1, neon reflections on wet pavement.",
+        "image_urls": ["https://example.com/art-style-reference.jpg"],
+        "resolution": "720p",
+        "duration": "10",
+        "aspect_ratio": "21:9",
+        "generate_audio": True,
+    },
+)
+```
+
+#### Lip-Sync with Audio Reference
+
+```python
+# Generate a talking-head video with lip-synced speech from an audio reference
+result = fal_client.subscribe(
+    "bytedance/seedance-2.0/reference-to-video",
+    arguments={
+        "prompt": "@Image1 speaks directly to the camera in a professional studio setting while saying @Audio1.",
+        "image_urls": ["https://example.com/speaker.jpg"],
+        "audio_urls": ["https://example.com/speech.mp3"],
+        "resolution": "720p",
+        "duration": "10",
+        "aspect_ratio": "16:9",
+        "generate_audio": True,
+    },
+)
+```
+
+#### Motion Transfer from Video Reference
+
+```python
+# Transfer motion from a reference video onto a character from an image
+result = fal_client.subscribe(
+    "bytedance/seedance-2.0/reference-to-video",
+    arguments={
+        "prompt": "@Image1 performs the dance moves from @Video1 on a rooftop at sunset.",
         "image_urls": ["https://example.com/dancer.jpg"],
+        "video_urls": ["https://example.com/dance-reference.mp4"],
+        "resolution": "720p",
+        "duration": "10",
+        "aspect_ratio": "16:9",
+        "generate_audio": True,
+    },
+)
+```
+
+#### Multi-Scene Composition with Scene Cuts
+
+```python
+# Use scene cuts in the prompt to control pacing and transitions
+result = fal_client.subscribe(
+    "bytedance/seedance-2.0/reference-to-video",
+    arguments={
+        "prompt": "@Image1 finds a football in the ocean and picks it up excitedly. Cut scene to @Image1 calling friends over. Cut scene to a group of characters playing football underwater.",
+        "image_urls": [
+            "https://example.com/character.jpg",
+        ],
+        "resolution": "720p",
+        "duration": "15",
+        "aspect_ratio": "16:9",
+        "generate_audio": True,
+    },
+)
+```
+
+#### Full Multi-Modal - Images, Video, and Audio Combined
+
+```python
+# Combine all modalities: image for character, video for motion, audio for soundtrack
+result = fal_client.subscribe(
+    "bytedance/seedance-2.0/reference-to-video",
+    arguments={
+        "prompt": "@Image1 performs the choreography from @Video1 on stage while @Audio1 plays in the background.",
+        "image_urls": ["https://example.com/performer.jpg"],
         "video_urls": ["https://example.com/choreography.mp4"],
         "audio_urls": ["https://example.com/track.mp3"],
         "resolution": "720p",
