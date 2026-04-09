@@ -339,6 +339,149 @@ result = fal_client.subscribe(
 
 ---
 
+## Prompt Guide
+
+Writing good Seedance 2.0 prompts follows a simple structure: **Subject + Action + Camera + Scene/Lighting + Style**. Aim for 50-150 words. Be specific about camera movements ("slow dolly push in" not "camera moves forward") and always include lighting - it has the biggest single impact on output quality.
+
+**Tips:**
+- Use "Cut scene to..." for multi-scene videos
+- Avoid the word "fast" - it tends to cause jitter. If you need pace, keep only one element fast.
+- Describe camera and subject movement separately to avoid shaky output
+- Longer prompts with more detail generally produce better results
+
+### Cinematic / Film
+
+```python
+# Cinematic trailer - post-apocalyptic
+result = fal_client.subscribe(
+    "bytedance/seedance-2.0/text-to-video",
+    arguments={
+        "prompt": "Slow dolly push in on a lone survivor standing atop a crumbled overpass, wind whipping dust across the frame. She stares into the distance at a ruined skyline, golden hour backlighting her silhouette. Camera drifts from a medium shot to a tight close-up on her face, catching the light in her eyes. Film grain, muted earth tones, anamorphic lens flare.",
+        "resolution": "720p",
+        "duration": "10",
+        "aspect_ratio": "21:9",
+        "generate_audio": True,
+    },
+)
+```
+
+```python
+# Film noir - detective scene
+result = fal_client.subscribe(
+    "bytedance/seedance-2.0/text-to-video",
+    arguments={
+        "prompt": "A hard-faced detective in a long coat stands under a flickering streetlamp on a rain-soaked city street. He lights a cigarette, the flame briefly illuminating his scarred jawline. Camera starts wide, slowly pushing in as rain streaks catch the neon light from a bar sign behind him. High contrast black and white, deep shadows, 35mm grain.",
+        "resolution": "720p",
+        "duration": "10",
+        "aspect_ratio": "16:9",
+        "generate_audio": True,
+    },
+)
+```
+
+### Product / Commercial
+
+```python
+# Product showcase - smartphone
+result = fal_client.subscribe(
+    "bytedance/seedance-2.0/text-to-video",
+    arguments={
+        "prompt": "A premium smartphone rotates slowly on a matte black surface, studio lighting reflecting off the glass edges. Camera orbits 360 degrees at eye level, then cuts to a macro shot of the camera module with lens flare. Minimal, clean aesthetic with soft gradient background shifting from deep navy to charcoal.",
+        "resolution": "720p",
+        "duration": "10",
+        "aspect_ratio": "16:9",
+        "generate_audio": True,
+    },
+)
+```
+
+```python
+# Food commercial - coffee
+result = fal_client.subscribe(
+    "bytedance/seedance-2.0/text-to-video",
+    arguments={
+        "prompt": "Overhead shot of freshly brewed coffee being poured into a ceramic mug on a rustic wooden table. Steam rises in soft curls, catching warm morning sunlight from a nearby window. Camera slowly descends and pushes in to capture the swirl of cream being added. Warm color palette, shallow depth of field, cozy atmosphere.",
+        "resolution": "720p",
+        "duration": "8",
+        "aspect_ratio": "4:3",
+        "generate_audio": True,
+    },
+)
+```
+
+### Talking Head / Lip-Sync
+
+```python
+# Lip-synced speaker with audio reference
+result = fal_client.subscribe(
+    "bytedance/seedance-2.0/reference-to-video",
+    arguments={
+        "prompt": "@Image1 speaks directly into the camera with confident, natural gestures. Professional studio setting with soft three-point lighting and a slightly blurred office background. Medium shot framing from the chest up, subtle head movements and eye contact throughout while delivering @Audio1.",
+        "image_urls": ["https://example.com/speaker-headshot.jpg"],
+        "audio_urls": ["https://example.com/voiceover.mp3"],
+        "resolution": "720p",
+        "duration": "10",
+        "aspect_ratio": "16:9",
+        "generate_audio": True,
+    },
+)
+```
+
+### Dance / Music Video
+
+```python
+# Dance video with motion transfer and scene cuts
+result = fal_client.subscribe(
+    "bytedance/seedance-2.0/reference-to-video",
+    arguments={
+        "prompt": "@Image1 performs the choreography from @Video1 on a rain-soaked rooftop at night, neon signs reflecting in puddles. Camera tracks alongside the movement. Cut scene to a wide shot from above as the dancer hits the final pose, city lights stretching out below. High contrast, vibrant neon color grading, cinematic slow-motion on the final beat.",
+        "image_urls": ["https://example.com/dancer.jpg"],
+        "video_urls": ["https://example.com/choreography.mp4"],
+        "resolution": "720p",
+        "duration": "15",
+        "aspect_ratio": "9:16",
+        "generate_audio": True,
+    },
+)
+```
+
+### Nature / Landscape
+
+```python
+# Nature timelapse
+result = fal_client.subscribe(
+    "bytedance/seedance-2.0/text-to-video",
+    arguments={
+        "prompt": "Timelapse of a dramatic mountain landscape transitioning from dawn to midday. Fog rolls through the valley as the sun crests the peaks, casting long golden rays across alpine meadows. Clouds accelerate overhead in soft streaks. Camera holds steady on a wide establishing shot with a slow, barely perceptible zoom. Vivid natural colors, HDR dynamic range.",
+        "resolution": "720p",
+        "duration": "15",
+        "aspect_ratio": "21:9",
+        "generate_audio": True,
+    },
+)
+```
+
+### Anime / Stylized
+
+```python
+# Anime-style scene with style reference
+result = fal_client.subscribe(
+    "bytedance/seedance-2.0/reference-to-video",
+    arguments={
+        "prompt": "In the style of @Image1, a young swordsman stands on a cliff edge overlooking a vast ocean at sunset. Wind catches his cloak and hair. He unsheathes a glowing blade and takes a battle stance. Camera sweeps from behind to a dramatic low-angle frontal shot. Vibrant anime color palette, dynamic action lines, cel-shaded lighting.",
+        "image_urls": ["https://example.com/anime-style-ref.jpg"],
+        "resolution": "720p",
+        "duration": "10",
+        "aspect_ratio": "16:9",
+        "generate_audio": True,
+    },
+)
+```
+
+> **[Request Access](https://fal.ai/seedance-2.0#contact)** to start generating with these prompts via the Seedance 2.0 API.
+
+---
+
 ## Output Format
 
 All endpoints return the same response structure:
