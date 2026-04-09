@@ -8,7 +8,7 @@ lip-sync, motion transfer, character consistency, and multi-scene composition.
 Use @Image1, @Video1, @Audio1 syntax in prompts to reference inputs.
 Use scene cuts and timestamps in prompts to control pacing.
 
-Requires access: https://fal.ai/seedance-2.0#contact
+https://fal.ai/models/bytedance/seedance-2.0/reference-to-video
 """
 
 import fal_client

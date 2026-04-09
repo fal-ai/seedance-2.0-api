@@ -2,7 +2,7 @@
 Seedance 2.0 - Image to Video
 
 Animate a static image into cinematic video with motion and audio.
-Requires access: https://fal.ai/seedance-2.0#contact
+https://fal.ai/models/bytedance/seedance-2.0/image-to-video
 """
 
 import fal_client

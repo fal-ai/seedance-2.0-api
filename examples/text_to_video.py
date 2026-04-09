@@ -2,7 +2,7 @@
 Seedance 2.0 - Text to Video
 
 Generate cinematic AI video from a text prompt.
-Requires access: https://fal.ai/seedance-2.0#contact
+https://fal.ai/models/bytedance/seedance-2.0/text-to-video
 """
 
 import fal_client
